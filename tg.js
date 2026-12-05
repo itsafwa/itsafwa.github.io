@@ -6,7 +6,7 @@
   try { tg.setHeaderColor('#1a1b35'); } catch (e) {}
   try { tg.setBackgroundColor('#ffffff'); } catch (e) {}
   var p = location.pathname;
-  var isHome = /\/landingpage\/?$/.test(p) || /\/index\.html$/.test(p);
+  var isHome = /^\/$/.test(p) || /\/index\.html$/.test(p);
   if (!isHome && tg.BackButton) {
     try {
       tg.BackButton.show();
