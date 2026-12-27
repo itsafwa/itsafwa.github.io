@@ -1,4 +1,4 @@
-const CACHE = 'safwa-v11';
+const CACHE = 'safwa-v12';
 const CORE = ['./', 'index.html', 'assets/safwa-logo.webp', 'search-index.js', 'search.js', 'offline.html', 'tailwind.css', 'tg.js', 'install.js'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -22,7 +22,7 @@ self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   const url = (e.notification.data && e.notification.data.url) || './';
   e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then((ws) => {
-    for (const w of ws) { if ('focus' in w) { w.navigate(url); return w.focus(); } }
+    for (const w of ws) { if ('focus' in w) { return w.navigate(url).then((c) => (c || w).focus()).catch(() => clients.openWindow(url)); } }
     return clients.openWindow(url);
   }));
 });
@@ -32,12 +32,12 @@ self.addEventListener('fetch', (e) => {
     fetch(e.request)
       .then((r) => {
         const copy = r.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
+        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
         return r;
       })
       .catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => {
         if (r) return r;
-        if (e.request.mode === 'navigate') return caches.match('offline.html', 'tailwind.css');
+        if (e.request.mode === 'navigate') return caches.match('offline.html');
         return Response.error();
       }))
   );
