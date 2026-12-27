@@ -27,6 +27,9 @@
         } else if (mode === 'denied') {
             btn.innerHTML = '<i class="fas fa-bell-slash ml-1"></i> التنبيهات محظورة في المتصفح';
             btn.classList.add('opacity-70', 'pointer-events-none');
+        } else if (mode === 'error') {
+            btn.innerHTML = '<i class="fas fa-bell ml-1"></i> تعذّر التفعيل، حاول مجددًا';
+            btn.classList.remove('opacity-70', 'pointer-events-none');
         } else if (mode === 'busy') {
             btn.innerHTML = '<i class="fas fa-spinner fa-spin ml-1"></i> جارٍ التفعيل...';
         }
@@ -46,11 +49,17 @@
             if (perm !== 'granted') { setState(btn, 'denied'); return; }
             navigator.serviceWorker.ready.then(function (reg) {
                 reg.pushManager.getSubscription().then(function (existing) {
-                    if (existing) { setState(btn, 'on'); return; }
-                    reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToUint8(VAPID_PUBLIC) })
-                        .then(function (sub) { storeSubscription(sub, program).then(function () { setState(btn, 'on'); }); })
-                        .catch(function () { setState(btn, 'denied'); });
-                });
+                    var keyOk = existing && existing.options && existing.options.applicationServerKey &&
+                        btoa(String.fromCharCode.apply(null, new Uint8Array(existing.options.applicationServerKey)))
+                            .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') === VAPID_PUBLIC;
+                    var ready = (existing && keyOk) ? Promise.resolve(existing)
+                        : (existing ? existing.unsubscribe() : Promise.resolve()).then(function () {
+                            return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToUint8(VAPID_PUBLIC) });
+                          });
+                    ready.then(function (sub) { return storeSubscription(sub, program); })
+                        .then(function () { setState(btn, 'on'); })
+                        .catch(function () { setState(btn, Notification.permission === 'denied' ? 'denied' : 'error'); });
+                }).catch(function () { setState(btn, 'error'); });
             });
         });
     }
@@ -68,7 +77,15 @@
         if (Notification.permission === 'denied') setState(btn, 'denied');
         else if (Notification.permission === 'granted') {
             navigator.serviceWorker.ready.then(function (reg) {
-                reg.pushManager.getSubscription().then(function (s) { if (s) setState(btn, 'on'); });
+                reg.pushManager.getSubscription().then(function (s) {
+                    if (!s) return;
+                    // Register the existing subscription for this button's program
+                    // before showing 'on' (which disables clicking), so a program
+                    // page never shows activated with zero stored subscriptions.
+                    return storeSubscription(s, program)
+                        .then(function () { setState(btn, 'on'); })
+                        .catch(function () { setState(btn, 'error'); });
+                }).catch(function () { /* leave button clickable to retry */ });
             });
         }
         return btn;
