@@ -77,7 +77,15 @@
         if (Notification.permission === 'denied') setState(btn, 'denied');
         else if (Notification.permission === 'granted') {
             navigator.serviceWorker.ready.then(function (reg) {
-                reg.pushManager.getSubscription().then(function (s) { if (s) setState(btn, 'on'); });
+                reg.pushManager.getSubscription().then(function (s) {
+                    if (!s) return;
+                    // Register the existing subscription for this button's program
+                    // before showing 'on' (which disables clicking), so a program
+                    // page never shows activated with zero stored subscriptions.
+                    return storeSubscription(s, program)
+                        .then(function () { setState(btn, 'on'); })
+                        .catch(function () { setState(btn, 'error'); });
+                }).catch(function () { /* leave button clickable to retry */ });
             });
         }
         return btn;
