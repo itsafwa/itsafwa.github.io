@@ -113,7 +113,7 @@
         }
     </style>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Organization","name":"مبادرة صفوة","url":"https://itsafwa.github.io/","logo":"https://itsafwa.github.io/0003.jpg","email":"itsSafwa@gmail.com","sameAs":["https://www.instagram.com/itsafwa","https://t.me/itSafwa","https://www.youtube.com/@itsafwa1","https://www.facebook.com/itsafwa1","https://x.com/itsafwa1"],"subOrganization":[{"@type":"Organization","name":"مدارج الأدب"},{"@type":"Organization","name":"مدارج القارئين"}]}
+    {"@context":"https://schema.org","@type":"Organization","name":"مبادرة صفوة","url":"https://itsafwa.github.io/","logo":"https://itsafwa.github.io/0003.jpg","email":"itssafwa@gmail.com","sameAs":["https://www.instagram.com/itsafwa","https://t.me/itSafwa","https://www.youtube.com/@itsafwa1","https://www.facebook.com/itsafwa1","https://x.com/itsafwa1"],"subOrganization":[{"@type":"Organization","name":"مدارج الأدب"},{"@type":"Organization","name":"مدارج القارئين"}]}
     </script>
 </head>
 <body class="antialiased">
@@ -243,6 +243,68 @@
     </section>
 
 
+
+
+    <!-- من أصول صفوة: الأعداد والعناوين تولد من صفحاتها المصدر -->
+    <section id="origins" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-navy mb-3">من أصول صفوة</h2>
+                <p class="text-gray-500">مكتبتها ولقاءاتها وأخبارها في موضع واحد</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <div class="bg-gray-50 border border-gold/30 rounded-3xl p-8 text-center shadow-sm hover-card">
+                    <i class="fas fa-book-open text-gold text-3xl mb-4 block"></i>
+                    <h3 class="text-2xl font-bold text-navy mb-2">مكتبة صفوة — <span data-origin-count="library">119</span> كتابًا</h3>
+                    <p class="text-gray-600 leading-relaxed mb-5">الكتب التي قرأناها في برامجنا، وبرنامج كل كتاب</p>
+                    <a href="library.html" class="inline-block bg-navy text-gold font-bold px-6 py-2.5 rounded-full hover:bg-gold hover:text-navy transition">المكتبة</a>
+                </div>
+                <div class="bg-gray-50 border border-gold/30 rounded-3xl p-8 text-center shadow-sm hover-card">
+                    <i class="fas fa-video text-gold text-3xl mb-4 block"></i>
+                    <h3 class="text-2xl font-bold text-navy mb-2">سجل اللقاءات — <span data-origin-count="lectures">133</span> لقاءً</h3>
+                    <p class="text-gray-600 leading-relaxed mb-5">لقاءات مسجلة في الأدب والقراءة والبناء، قابلة للبحث والتصفية</p>
+                    <a href="lectures.html" class="inline-block bg-navy text-gold font-bold px-6 py-2.5 rounded-full hover:bg-gold hover:text-navy transition">سجل اللقاءات</a>
+                </div>
+                <div class="bg-gray-50 border border-gold/30 rounded-3xl p-8 text-center shadow-sm hover-card">
+                    <i class="fas fa-newspaper text-gold text-3xl mb-4 block"></i>
+                    <h3 class="text-2xl font-bold text-navy mb-3">آخر الأخبار</h3>
+                    <ul id="originsNews" class="text-right space-y-3 mb-5">
+                        <li><span class="block text-navy font-bold">انطلاق برنامج «الأعمال الكاملة للشيخ علي الطنطاوي»</span><span class="block text-gray-500 text-sm">ديسمبر 2026م</span></li>
+                        <li><span class="block text-navy font-bold">انطلاق المأدبة الثانية والعشرين: «الحماسة الصغرى»</span><span class="block text-gray-500 text-sm">نوفمبر 2026م</span></li>
+                    </ul>
+                    <a href="news.html" class="inline-block bg-navy text-gold font-bold px-6 py-2.5 rounded-full hover:bg-gold hover:text-navy transition">جميع الأخبار</a>
+                </div>
+            </div>
+        </div>
+        <script>
+        (function () {
+            function fromSource(url, pick) {
+                return fetch(url).then(function (r) { return r.text(); })
+                    .then(function (t) { pick(new DOMParser().parseFromString(t, 'text/html')); })
+                    .catch(function () { /* تبقى القيم المثبتة عند تعذر الجلب */ });
+            }
+            fromSource('library.html', function (d) {
+                var n = d.querySelectorAll('.lib-card').length;
+                if (n) document.querySelector('[data-origin-count="library"]').textContent = n;
+            });
+            fromSource('lectures.html', function (d) {
+                var n = d.querySelectorAll('.lec-row').length;
+                if (n) document.querySelector('[data-origin-count="lectures"]').textContent = n;
+            });
+            fromSource('news.html', function (d) {
+                var items = Array.prototype.slice.call(d.querySelectorAll('main h2'), 0, 2);
+                if (!items.length) return;
+                document.getElementById('originsNews').innerHTML = items.map(function (h) {
+                    var badge = h.parentElement.querySelector('span');
+                    var date = badge ? badge.textContent.trim() : '';
+                    var esc = function (x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+                    return '<li><span class="block text-navy font-bold">' + esc(h.textContent.trim()) +
+                        '</span><span class="block text-gray-500 text-sm">' + esc(date) + '</span></li>';
+                }).join('');
+            });
+        })();
+        </script>
+    </section>
 
     <!-- Push Notifications Section -->
     <section class="py-12 bg-navy relative">
@@ -395,7 +457,7 @@
                                         هو ثاني برامج مسار مرقاة، نهدف فيه إلى تكوين أصول الثقافة الأدبية للمتأدبين، وتتوزع العلوم والمعارف على تسعة فروع: الثقافة العربية، متن اللغة، تاريخ الأدب، مصادر الأدب، مهارات القراءة الأدبية، الشعر والنثر، إعجاز القرآن، الكتابة والإنشاء، النقد الأدبي. وتضم تكليفات البرنامج قراءات ومواد مسموعة وأنشطة ونقاشات.
                                     </p>
                                     <a href="programs/zubdat-al-adab.html" class="text-gold-dark font-bold text-sm hover:underline">تفاصيل البرنامج <i class="fas fa-arrow-left text-xs"></i></a>
-                                    <span class="inline-block bg-gray-500 text-white text-xs font-bold px-3 py-1 rounded-full mr-2">التسجيل مغلق</span>
+                                    <span class="inline-block bg-gray-500 text-white text-xs font-bold px-3 py-1 rounded-full mr-2">برنامج منتهٍ</span>
                                 </div>
                                 <!-- Program 3 -->
                                 <div class="relative pl-4 border-r-2 border-gold/50 pr-4">
@@ -655,6 +717,78 @@
             </div>
         </div>
 
+
+        <!-- Madraja -->
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="bg-white rounded-3xl p-4 sm:p-8 lg:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-gray-100">
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <div class="lg:w-1/3">
+                        <div class="h-24 w-24 rounded-2xl bg-navy text-gold flex items-center justify-center shadow-lg border-2 border-gold/30 mb-6" aria-hidden="true"><i class="fas fa-laptop-code text-4xl"></i></div>
+                        <h3 class="text-3xl font-bold text-navy mb-4">مَدْرَجَة</h3>
+                        <p class="text-gray-600 leading-relaxed text-lg mb-6">
+                            مبادرة تقنية من مبادرات صفوة، تصنع أدوات عربية تعين أصحاب البرامج والمبادرات التعليمية والأسر والأفراد على تدبير أعمالهم، وتقدّم دورات تعلّم إنشاء هذه الأدوات واستعمالها.
+                        </p>
+                        <div class="flex items-center gap-3 mb-8 flex-wrap">
+                            <span class="text-navy font-bold">تواصل معنا:</span>
+                            <div class="flex gap-2 flex-wrap">
+                                <a href="https://madraga.pages.dev/" target="_blank" rel="noopener" aria-label="موقع مدرجة" class="w-10 h-10 rounded-full bg-navy text-gold hover:bg-gold hover:text-navy flex items-center justify-center transition shadow"><i class="fas fa-globe"></i></a>
+                                <a href="https://t.me/Madraga" target="_blank" rel="noopener" aria-label="قناة مدرجة على تليجرام" class="w-10 h-10 rounded-full bg-navy text-gold hover:bg-gold hover:text-navy flex items-center justify-center transition shadow"><i class="fab fa-telegram-plane"></i></a>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border-r-4 border-gold mb-8">
+                            <h4 class="text-lg font-bold text-navy mb-2">الفئة المستهدفة:</h4>
+                            <p class="text-gray-600 text-sm mb-2">أصحاب البرامج والمبادرات والمؤسسات التعليمية والثقافية، لتدبير أعمالهم وأتمتة المتكرر منها.</p>
+                            <p class="text-gray-600 text-sm">الأسر والأفراد، لتدبير شؤونهم اليومية بأدوات تناسب احتياجهم.</p>
+                        </div>
+                        <h4 class="text-xl font-bold text-navy mb-3 border-r-2 border-gold pr-3">الأهداف العامة:</h4>
+                        <ul class="text-gray-600 space-y-3 mb-8 text-sm">
+                            <li class="flex items-start gap-2"><i class="fas fa-dot-circle text-gold mt-1 text-xs"></i> صناعة أدوات عربية تعين على تدبير الأعمال والشؤون اليومية بلا تعقيد تقني.</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-dot-circle text-gold mt-1 text-xs"></i> أتمتة الأعمال المتكررة في البرامج والمبادرات والمؤسسات التعليمية والثقافية.</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-dot-circle text-gold mt-1 text-xs"></i> تأهيل أصحاب البرامج ومن يعينهم لاستعمال الأدوات وإنشائها وتخصيصها بأنفسهم.</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://madraga.pages.dev/" target="_blank" rel="noopener" class="inline-block bg-navy text-gold font-bold px-6 py-3 rounded-full hover:bg-gold hover:text-navy transition">موقع مدرجة</a>
+                            <a href="https://t.me/Madraga" target="_blank" rel="noopener" class="inline-block bg-gold/15 border border-gold/50 text-navy font-bold px-6 py-3 rounded-full hover:bg-gold transition">قناتها على تليجرام</a>
+                        </div>
+                    </div>
+                    <div class="lg:w-2/3">
+                        <h4 class="text-2xl font-bold text-navy mb-8 bg-navy/5 inline-block px-4 py-2 rounded-lg">منتجاتها وخدماتها ودوراتها:</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <div class="bg-gray-50 rounded-2xl p-5 border border-gray-100 hover-card">
+                                <h5 class="text-xl font-bold text-navy mb-1">المِعوان</h5>
+                                <span class="inline-block bg-gold/25 text-navy text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-3">في التجربة</span>
+                                <p class="text-gray-600 text-sm leading-relaxed mb-4">منصة تعليمية لإدارة المقررات والطلاب والاختبارات والشهادات والتقارير والإشعارات، لبرامجك ومبادرتك التعليمية.</p>
+                                <a href="https://madraga.pages.dev/products/almaawan/" target="_blank" rel="noopener" class="text-gold-dark font-bold text-sm hover:underline">صفحة المِعوان في موقع مدرجة <i class="fas fa-arrow-left text-xs"></i></a>
+                            </div>
+                            <div class="bg-gray-50 rounded-2xl p-5 border border-gray-100 hover-card">
+                                <h5 class="text-xl font-bold text-navy mb-1">مصروفاتي</h5>
+                                <span class="inline-block bg-gold/25 text-navy text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-3">الدخول بدعوة</span>
+                                <p class="text-gray-600 text-sm leading-relaxed mb-4">مال أسرتك في مكان واحد: قيود ومحافظ وميزانيات وأهداف ادخار وديون وزكاة وتسوق، بخصوصية داخل الأسرة ووضوح في الصورة.</p>
+                                <a href="https://madraga.pages.dev/products/masrofati/" target="_blank" rel="noopener" class="text-gold-dark font-bold text-sm hover:underline">صفحة مصروفاتي في موقع مدرجة <i class="fas fa-arrow-left text-xs"></i></a>
+                            </div>
+                            <div class="bg-gray-50 rounded-2xl p-5 border border-gray-100 hover-card">
+                                <h5 class="text-xl font-bold text-navy mb-1">مِحور</h5>
+                                <span class="inline-block bg-gold/25 text-navy text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-3">الدخول بدعوة</span>
+                                <p class="text-gray-600 text-sm leading-relaxed mb-4">مهامك وعاداتك على مقاسك: أعمدة وعروض تصممها بنفسك، وحدك أو مع شلة صغيرة، بنقاط وأوسمة وتقارير أداء تعينك على الثبات.</p>
+                                <a href="https://madraga.pages.dev/products/mihwar/" target="_blank" rel="noopener" class="text-gold-dark font-bold text-sm hover:underline">صفحة مِحور في موقع مدرجة <i class="fas fa-arrow-left text-xs"></i></a>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-md border border-gray-100 hover-card mb-6">
+                            <h5 class="text-2xl font-bold text-navy mb-3">خدمات مدرجة</h5>
+                            <p class="text-gray-600 leading-relaxed mb-4">نصنع لك ما يحتاجه عملك: أتمتة الأعمال المتكررة، وإنشاء بوتات تليجرام، وإعداد المِعوان لبرنامجك، وصفحات تعريفية، وربط أدواتك ببعضها، ولوحات متابعة وتقارير، وتدريب فريقك، وصيانة ودعم مستمر.</p>
+                            <a href="https://madraga.pages.dev/services/" target="_blank" rel="noopener" class="inline-block bg-navy text-gold font-bold px-6 py-2.5 rounded-full hover:bg-gold hover:text-navy transition text-sm">خدمات مدرجة في موقعها</a>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-md border border-gray-100 hover-card">
+                            <h5 class="text-2xl font-bold text-navy mb-3">دورات مدرجة</h5>
+                            <p class="text-gray-600 leading-relaxed mb-3">لا نسلّمك الأداة وحدها؛ نعلّمك إحسان استعمالها وإنشائها: استعمال واعٍ لأدوات مدرجة، وإنشاء الأدوات والأتمتة لأصحاب البرامج الثقافية ومن يعينهم، وتأهيل يعين على خدمة البرامج والمبادرات.</p>
+                            <p class="text-gray-600 leading-relaxed mb-4">لا دورة مفتوحة للتسجيل الآن؛ تعلن مواعيد كل دورة وطريق الالتحاق بها على قناة مدرجة.</p>
+                            <a href="https://madraga.pages.dev/courses/" target="_blank" rel="noopener" class="inline-block bg-navy text-gold font-bold px-6 py-2.5 rounded-full hover:bg-gold hover:text-navy transition text-sm">دورات مدرجة في موقعها</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </section>
 
 
@@ -666,7 +800,7 @@
             <h2 class="text-center text-2xl md:text-3xl font-bold text-navy mb-8">صفوة بالأرقام</h2>
             <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-6 max-w-7xl mx-auto text-center">
                 <a href="impressions.html" class="block group"><span class="block text-3xl sm:text-4xl font-bold text-navy whitespace-nowrap transition group-hover:-translate-y-0.5">+22,000</span><span class="block text-gray-600 mt-1 group-hover:text-navy group-hover:underline decoration-gold underline-offset-4">طالب ومشارك في جميع البرامج</span></a>
-                <a href="#directory" class="block group"><span class="block text-3xl sm:text-4xl font-bold text-navy whitespace-nowrap transition group-hover:-translate-y-0.5">18</span><span class="block text-gray-600 mt-1 group-hover:text-navy group-hover:underline decoration-gold underline-offset-4">برنامجًا ضمن مبادرتين وأربعة مسارات</span></a>
+                <a href="#directory" class="block group"><span class="block text-3xl sm:text-4xl font-bold text-navy whitespace-nowrap transition group-hover:-translate-y-0.5">18</span><span class="block text-gray-600 mt-1 group-hover:text-navy group-hover:underline decoration-gold underline-offset-4">برنامجًا ضمن ثلاث مبادرات وأربعة مسارات</span></a>
                 <a href="programs/bawabat-al-adab.html" class="block group"><span class="block text-3xl sm:text-4xl font-bold text-navy whitespace-nowrap transition group-hover:-translate-y-0.5">10</span><span class="block text-gray-600 mt-1 group-hover:text-navy group-hover:underline decoration-gold underline-offset-4">نسخ من بوابة الأدب</span></a>
                 <a href="programs/maadaba.html" class="block group"><span class="block text-3xl sm:text-4xl font-bold text-navy whitespace-nowrap transition group-hover:-translate-y-0.5">22</span><span class="block text-gray-600 mt-1 group-hover:text-navy group-hover:underline decoration-gold underline-offset-4">مأدبة قراءة في برنامج مأدبة</span></a>
                 <a href="story.html" class="block group"><span class="block text-3xl sm:text-4xl font-bold text-navy whitespace-nowrap transition group-hover:-translate-y-0.5">98</span><span class="block text-gray-600 mt-1 group-hover:text-navy group-hover:underline decoration-gold underline-offset-4">دولة وصلتها برامج المبادرة</span></a>
@@ -724,14 +858,38 @@
     </section>
     <section class="py-20 bg-white" id="volunteer">
         <div class="container mx-auto px-6">
-            <div class="max-w-3xl mx-auto text-center bg-gray-50 border border-gold/30 rounded-3xl p-8 md:p-10">
-                <img src="assets/safwa-logo.webp" alt="شعار صفوة" class="w-16 h-16 rounded-2xl object-cover mx-auto mb-4">
-                <h2 class="text-3xl font-bold text-navy mb-3">تطوّع معنا</h2>
-                <p class="text-gray-600 leading-relaxed mb-6">مبادرات صفوة قائمة بجهود تطوعية بالكامل. إن كان لديك وقت أو مهارة — في التعليم، أو التصميم، أو التقنية، أو الإدارة والتنظيم — فمكانك معنا في خدمة العربية وأهلها.</p>
-                <div class="flex flex-wrap justify-center gap-3">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfGzfeRzZuyJIY7ekEA8u4CzlKhsxeehoO0GNUfyhtbc1Ze4A/viewform" target="_blank" rel="noopener" data-goatcounter-click="volunteer-form" class="inline-block bg-navy hover:bg-navy-light text-gold font-bold px-7 py-3 rounded-full transition"><i class="fas fa-hand-holding-heart ml-1"></i> استبانة تطوع صفوة</a>
-                    <p class="text-gray-500 mt-4 text-sm">عندك سؤال قبل التطوع؟ طالع <a href="faq.html" class="text-navy font-bold underline decoration-gold underline-offset-4">الأسئلة الشائعة</a>.</p>
-                    <a href="https://t.me/ItSafwaBot" target="_blank" rel="noopener" class="inline-block bg-gold/15 border border-gold/50 text-navy font-bold px-7 py-3 rounded-full hover:bg-gold transition"><i class="fab fa-telegram ml-1"></i> تواصل عبر بوت صفوة</a>
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-10">
+                    <img src="assets/safwa-logo.webp" alt="شعار صفوة" class="w-16 h-16 rounded-2xl object-cover mx-auto mb-4">
+                    <h2 class="text-3xl md:text-4xl font-bold text-navy mb-3">تطوّع معنا</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto">مبادرات صفوة قائمة بجهود تطوعية. إن كان لديك وقت أو مهارة، فمكانك معنا في خدمة العربية وأهلها.</p>
+                    <div class="mt-6"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfGzfeRzZuyJIY7ekEA8u4CzlKhsxeehoO0GNUfyhtbc1Ze4A/viewform" target="_blank" rel="noopener" data-goatcounter-click="volunteer-form" class="inline-block bg-navy hover:bg-navy-light text-gold font-bold px-7 py-3 rounded-full transition"><i class="fas fa-hand-holding-heart ml-1"></i> استبانة التطوع</a></div>
+                </div>
+                <h3 class="text-2xl font-bold text-navy mb-5">أين تتطوع؟</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                    <div class="bg-gray-50 border border-gold/30 rounded-2xl p-6 hover-card"><h4 class="text-xl font-bold text-navy mb-2">مدارج الأدب</h4><p class="text-gray-600 text-sm leading-relaxed">إعداد علمي، تحرير وتدقيق، إشراف تفاعلي، صوتيات.</p></div>
+                    <div class="bg-gray-50 border border-gold/30 rounded-2xl p-6 hover-card"><h4 class="text-xl font-bold text-navy mb-2">مدارج القارئين</h4><p class="text-gray-600 text-sm leading-relaxed">إشراف قرائي، إدارة مجتمعات، محتوى.</p></div>
+                    <div class="bg-gray-50 border border-gold/30 rounded-2xl p-6 hover-card"><h4 class="text-xl font-bold text-navy mb-2">مدرجة</h4><p class="text-gray-600 text-sm leading-relaxed">برمجة، تصميم، إدارة وتنظيم، دعم مستعملين.</p></div>
+                    <div class="bg-gray-50 border border-gold/30 rounded-2xl p-6 hover-card"><h4 class="text-xl font-bold text-navy mb-2">خدمات مشتركة</h4><p class="text-gray-600 text-sm leading-relaxed">إعلام وكتابة، تصميم ومونتاج، إدارة ومتابعة.</p></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                    <div class="bg-gray-50 border border-gray-100 rounded-2xl p-6">
+                        <h3 class="text-2xl font-bold text-navy mb-3">ما الذي نطلبه؟</h3>
+                        <ul class="text-gray-600 leading-loose list-disc list-inside">
+                            <li>مهارة واضحة.</li>
+                            <li>وقت أسبوعي يقدر عليه المتطوع بصدق.</li>
+                            <li>التزام بموسم أو مهمة محددة.</li>
+                            <li>احترام خصوصية المشاركين وبياناتهم.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-100 rounded-2xl p-6">
+                        <h3 class="text-2xl font-bold text-navy mb-3">ماذا يحدث بعد الاستبانة؟</h3>
+                        <p class="text-gray-600 leading-loose">تراجع الطلبات وتوضع كل مهارة حيث توجد حاجة فعلية، ويتواصل مع المناسبين عند توفر موضع؛ تعبئة الاستبانة لا تعني قبولًا فوريًا.</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfGzfeRzZuyJIY7ekEA8u4CzlKhsxeehoO0GNUfyhtbc1Ze4A/viewform" target="_blank" rel="noopener" data-goatcounter-click="volunteer-form" class="inline-block bg-navy hover:bg-navy-light text-gold font-bold px-7 py-3 rounded-full transition"><i class="fas fa-hand-holding-heart ml-1"></i> املأ استبانة التطوع</a>
+                    <p class="text-gray-500 mt-4 text-sm">عندك سؤال قبل التطوع؟ راسلنا على <a href="mailto:itssafwa@gmail.com" class="text-navy font-bold underline decoration-gold underline-offset-4" dir="ltr">itssafwa@gmail.com</a> أو طالع <a href="faq.html" class="text-navy font-bold underline decoration-gold underline-offset-4">الأسئلة الشائعة</a>.</p>
                 </div>
             </div>
         </div>
@@ -761,7 +919,7 @@
             </div>
             
             <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-8 text-sm"><a href="index.html" class="text-gray-300 hover:text-gold transition">الرئيسية</a><a href="story.html" class="text-gray-300 hover:text-gold transition">قصتنا</a><a href="news.html" class="text-gray-300 hover:text-gold transition">أخبار صفوة</a><a href="index.html#directory" class="text-gray-300 hover:text-gold transition">دليل البرامج</a><a href="library.html" class="text-gray-300 hover:text-gold transition">مكتبة صفوة</a><a href="lectures.html" class="text-gray-300 hover:text-gold transition">سجل اللقاءات</a><a href="impressions.html" class="text-gray-300 hover:text-gold transition">انطباعات المشاركين</a><a href="faq.html" class="text-gray-300 hover:text-gold transition">الأسئلة الشائعة</a><a href="share.html" class="text-gray-300 hover:text-gold transition">شارك صفوة</a><a href="contact.html" class="text-gray-300 hover:text-gold transition">تواصل معنا</a><a href="safwa-profile.pdf" class="text-gray-300 hover:text-gold transition">الملف التعريفي</a></nav>
-            <p class="text-gold/70 text-lg">للتواصل والاستفسار: <a href="mailto:itsSafwa@gmail.com" class="hover:text-gold underline decoration-gold/30">itsSafwa@gmail.com</a> · <a href="https://t.me/ItSafwaBot" target="_blank" rel="noopener" class="hover:text-gold underline decoration-gold/30">بوت التليجرام</a></p>
+            <p class="text-gold/70 text-lg">للتواصل والاستفسار: <a href="mailto:itssafwa@gmail.com" class="hover:text-gold underline decoration-gold/30">itssafwa@gmail.com</a> · <a href="https://t.me/ItSafwaBot" target="_blank" rel="noopener" class="hover:text-gold underline decoration-gold/30">بوت التليجرام</a></p>
             <div class="mt-12 border-t border-white/5 pt-8 text-gray-400 text-sm">
                 &copy; <span id="year">2026</span> مبادرة صفوة. جميع الحقوق محفوظة.
             </div>
