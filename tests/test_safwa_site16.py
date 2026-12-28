@@ -27,6 +27,9 @@ def test_1_2_madraja_third_initiative():
               "تأهيل أصحاب البرامج ومن يعينهم لاستعمال الأدوات وإنشائها وتخصيصها بأنفسهم"]:
         assert g in INDEX, g
     assert "خدمة استدامة صفوة" not in INDEX
+    # وصف مدرجة المختصر (بوتاتي 7363) في الرئيسة وجواب «ما مدرجة» مرئيًا وJSON-LD
+    assert "مبادرة تقنية من مبادرات صفوة، تصنع أدوات عربية لتدبير الأعمال والشؤون، وتعلّم إنشاءها واستعمالها" in INDEX
+    assert FAQ.count("مدرجة مبادرة تقنية من مبادرات صفوة، تصنع أدوات عربية لتدبير الأعمال والشؤون، وتعلّم إنشاءها واستعمالها") == 2
 
 def test_3_free_wording_no_sustainability_no_prices():
     assert "برامج صفوة الثقافية في مدارج الأدب ومدارج القارئين مجانية حتى الآن" in FAQ
@@ -43,6 +46,9 @@ def test_5_counts_and_story():
     assert "انطلاق برنامج الأعمال الكاملة للشيخ علي الطنطاوي في مسار جمهرة (ديسمبر)" in STORY
     assert "مدرجة مبادرة تقنية من مبادرات صفوة" in STORY  # محطة بلا تاريخ مخترع
     assert "سبعة عشر برنامجًا" not in STORY
+    # وصف رئيسة البحث يشمل المبادرات الثلاث (بوتاتي 7353)
+    assert ('<meta name="description" content="مبادرة صفوة — مدارج الأدب ومدارج القارئين ومدرجة: '
+            'برامج في الأدب العربي وقراءة أصوله، وأدوات عربية للبرامج والأسر والأفراد">') in INDEX
 
 def test_6_7_tantawi_faq_and_open():
     assert FAQ.count("الأعمال الكاملة للشيخ علي الطنطاوي") >= 2
@@ -51,8 +57,16 @@ def test_6_7_tantawi_faq_and_open():
 def test_8_share_texts_and_embedded_links():
     about = re.search(r'id="shareAbout"[^>]*>(.*?)</p>', SHARE, re.S).group(1)
     post = re.search(r'id="sharePost"[^>]*>(.*?)</p>', SHARE, re.S).group(1)
-    assert "مدارج الأدب ومدارج القارئين ومدرجة" in about
-    assert "الأعمال الكاملة للشيخ علي الطنطاوي" in post and "مدرجة" in post
+    # صيغتا M الحرفيتان الأخيرتان (بوتاتي 7363، ناسختان ل7359): تعريف عام بلا شرح برامج ولا مؤقتات
+    assert about == ("مبادرة صفوة — مبادرة ثقافية تطوعية غير ربحية، تضم مدارج الأدب ومدارج القارئين ومدرجة، "
+                     "وهي مبادرتها التقنية لصناعة الأدوات، بمشاركين من أكثر من خمسين دولة. "
+                     "تعرّف عليها: https://itsafwa.github.io/")
+    assert post == ("صفوة مبادرة ثقافية تطوعية غير ربحية، تضم مدارج الأدب ومدارج القارئين ومدرجة، "
+                    "وهي مبادرتها التقنية لصناعة الأدوات. "
+                    "تعرّف عليها وشارك: https://itsafwa.github.io/")
+    for t in [about, post]:
+        for temp in ["بوابة الأدب", "الطنطاوي", "التسجيل مفتوح", "البناء السلوكي", "مأدبة"]:
+            assert temp not in t, temp
     for pat in [r'wa\.me/\?text=([^"]+)', r't\.me/share/url\?url=[^&"]+&text=([^"]+)',
                 r'twitter\.com/intent/tweet\?text=([^"]+)']:
         m = re.search(pat, SHARE)
