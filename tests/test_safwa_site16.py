@@ -66,6 +66,12 @@ def test_11_zubdat_ended_everywhere():
     card = re.search(r'2\. زبدة الأدب:.*?</div>', INDEX, re.S).group(0)
     assert "برنامج منتهٍ" in card and "التسجيل مغلق" not in card
     assert re.search(r'href="programs/zubdat-al-adab\.html" data-track="mirqah" data-status="ended"', INDEX)
+    # صفحة البرنامج نفسها: منتهية في صدرها وفي جملة أرقامها، بلا تناقض
+    page = read("programs/zubdat-al-adab.html")
+    assert "برنامج منتهٍ" in page and "انتهت النسخة الثانية" in page
+    assert "ما تزال مقامة" not in page
+    numbers = re.search(r'البرنامج بالأرقام.*?</p>', page, re.S).group(0)
+    assert "وقد انتهت النسخة الثانية" in numbers
 
 def test_13_email_unified():
     for f in ROOT.glob("*.html"):
