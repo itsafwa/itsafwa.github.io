@@ -66,8 +66,10 @@ def test_8_share_texts_and_embedded_links():
                     "ومدرجة التقنية. "
                     "تعرّف عليها وشارك: https://itsafwa.github.io/")
     for t in [about, post]:
-        for temp in ["بوابة الأدب", "الطنطاوي", "التسجيل مفتوح", "البناء السلوكي", "مأدبة"]:
+        for temp in ["بوابة الأدب", "الطنطاوي", "التسجيل مفتوح", "البناء السلوكي", "مأدبة",
+                     "وهي مبادرتها التقنية لصناعة الأدوات", "مبادرتي مدارج", "برامجهما في الأدب العربي"]:
             assert temp not in t, temp
+    assert "وهي مبادرتها التقنية" not in SHARE
     for pat in [r'wa\.me/\?text=([^"]+)', r't\.me/share/url\?url=[^&"]+&text=([^"]+)',
                 r'twitter\.com/intent/tweet\?text=([^"]+)']:
         m = re.search(pat, SHARE)
@@ -94,23 +96,34 @@ def test_13_email_unified():
     for s in [INDEX, FAQ, CONTACT]:
         assert "itssafwa@gmail.com" in s
 
-def test_14_volunteer_deferred():
-    # البند 14 مؤجل بقرار M (بوتاتي 7371): القسم الأصلي كما هو، بلا توسعة ولا روابط مضافة إليها
-    sec = re.search(r'id="volunteer".*?</section>', INDEX, re.S).group(0)
-    assert "تطوّع معنا" in sec and "استبانة تطوع صفوة" in sec
-    for t in ["أين تتطوع؟", "ما الذي نطلبه؟", "ماذا يحدث بعد الاستبانة؟", "املأ استبانة التطوع"]:
-        assert t not in sec, t
-    assert "قسم تطوّع معنا" not in FAQ
-    assert "مواضع التطوع" not in CONTACT
+def test_14_volunteer_out():
+    # البند 14 مؤجل بقرار M (بوتاتي 7371 و7380): القسم وروابطه كلها خارج التنفيذ والمعاينة
+    for f in ROOT.rglob("*.html"):
+        s = f.read_text(encoding="utf-8")
+        assert "#volunteer" not in s, f
+        assert 'id="volunteer"' not in s, f
+    for s in [INDEX, FAQ, CONTACT, SHARE]:
+        assert "تطوّع معنا" not in s
+    assert "كيف أتطوّع مع صفوة؟" not in FAQ
+    assert "التطوع مع صفوة" not in CONTACT
+    assert "استبانة تطوع صفوة" not in SHARE
 
-def test_15_origins_generated_from_sources():
-    assert 'id="origins"' in INDEX and "من أصول صفوة" in INDEX
-    assert "fromSource('library.html'," in INDEX and "fromSource('lectures.html'," in INDEX
-    assert "fromSource('news.html'," in INDEX
-    lib = len(re.findall(r'class="lib-card', read("library.html")))
-    lec = len(re.findall(r'class="lec-row', read("lectures.html")))
-    assert f'data-origin-count="library">{lib}<' in INDEX
-    assert f'data-origin-count="lectures">{lec}<' in INDEX
+def test_15_origins_last_news_and_lecture():
+    # بطاقتان صغيرتان فقط بعد «يحدث الآن»: آخر خبر وآخر لقاء، بلا إبراز مكتبة (بوتاتي 7380)
+    assert INDEX.index("يحدث الآن") < INDEX.index('id="origins"')
+    sec = re.search(r'id="origins".*?</section>', INDEX, re.S).group(0)
+    assert "آخر خبر" in sec and "آخر لقاء" in sec
+    assert "مكتبة صفوة" not in sec and "library.html" not in sec
+    assert sec.count("hover-card") == 2
+    assert 'href="news.html"' in sec and "جميع الأخبار" in sec
+    assert 'href="lectures.html"' in sec and "سجل اللقاءات" in sec
+    assert "fromSource('news.html'," in sec and "fromSource('lectures.html'," in sec
+    news = read("news.html"); lec = read("lectures.html")
+    assert re.search(r"<main.*?<h2[^>]*>(.*?)</h2>", news, re.S).group(1).strip() in sec
+    assert re.search(r'class="lec-row.*?<span class="font-bold text-navy">([^<|]+)', lec, re.S).group(1).strip() in sec
+    # og:description بصيغة وصف رئيسة البحث نفسها
+    desc = re.search(r'<meta name="description" content="([^"]+)"', INDEX).group(1)
+    assert re.search(r'<meta property="og:description" content="([^"]+)"', INDEX).group(1) == desc
 
 def test_16_sitemap_search_cache_links():
     tree = ET.parse(ROOT / "sitemap.xml")
