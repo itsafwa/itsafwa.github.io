@@ -58,12 +58,12 @@ def test_6_7_tantawi_faq_and_open():
 def test_8_share_texts_and_embedded_links():
     about = re.search(r'id="shareAbout"[^>]*>(.*?)</p>', SHARE, re.S).group(1)
     post = re.search(r'id="sharePost"[^>]*>(.*?)</p>', SHARE, re.S).group(1)
-    # صيغتا M الحرفيتان الأخيرتان (بوتاتي 7363، ناسختان ل7359): تعريف عام بلا شرح برامج ولا مؤقتات
-    assert about == ("مبادرة صفوة — مبادرة ثقافية تطوعية غير ربحية، تضم مدارج الأدب ومدارج القارئين ومدرجة، "
-                     "وهي مبادرتها التقنية لصناعة الأدوات، بمشاركين من أكثر من خمسين دولة. "
+    # اختصار M الأخير (بوتاتي 7368): «مدرجة التقنية» بلا «وهي مبادرتها التقنية لصناعة الأدوات»
+    assert about == ("مبادرة صفوة — مبادرة ثقافية تطوعية غير ربحية، تضم مدارج الأدب ومدارج القارئين "
+                     "ومدرجة التقنية، بمشاركين من أكثر من خمسين دولة. "
                      "تعرّف عليها: https://itsafwa.github.io/")
-    assert post == ("صفوة مبادرة ثقافية تطوعية غير ربحية، تضم مدارج الأدب ومدارج القارئين ومدرجة، "
-                    "وهي مبادرتها التقنية لصناعة الأدوات. "
+    assert post == ("صفوة مبادرة ثقافية تطوعية غير ربحية، تضم مدارج الأدب ومدارج القارئين "
+                    "ومدرجة التقنية. "
                     "تعرّف عليها وشارك: https://itsafwa.github.io/")
     for t in [about, post]:
         for temp in ["بوابة الأدب", "الطنطاوي", "التسجيل مفتوح", "البناء السلوكي", "مأدبة"]:
@@ -94,13 +94,14 @@ def test_13_email_unified():
     for s in [INDEX, FAQ, CONTACT]:
         assert "itssafwa@gmail.com" in s
 
-def test_14_volunteer_section():
+def test_14_volunteer_deferred():
+    # البند 14 مؤجل بقرار M (بوتاتي 7371): القسم الأصلي كما هو، بلا توسعة ولا روابط مضافة إليها
     sec = re.search(r'id="volunteer".*?</section>', INDEX, re.S).group(0)
-    for t in ["أين تتطوع؟", "مدارج الأدب", "مدارج القارئين", "مدرجة", "خدمات مشتركة",
-              "ما الذي نطلبه؟", "ماذا يحدث بعد الاستبانة؟", "املأ استبانة التطوع",
-              "itssafwa@gmail.com"]:
-        assert t in sec, t
-    assert "index.html#volunteer" in FAQ and "index.html#volunteer" in CONTACT
+    assert "تطوّع معنا" in sec and "استبانة تطوع صفوة" in sec
+    for t in ["أين تتطوع؟", "ما الذي نطلبه؟", "ماذا يحدث بعد الاستبانة؟", "املأ استبانة التطوع"]:
+        assert t not in sec, t
+    assert "قسم تطوّع معنا" not in FAQ
+    assert "مواضع التطوع" not in CONTACT
 
 def test_15_origins_generated_from_sources():
     assert 'id="origins"' in INDEX and "من أصول صفوة" in INDEX
