@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مبادرة صفوة | Safwa Initiative</title>
-    <meta name="description" content="مبادرة صفوة — مبادرة تُعنى بإنتاج المبادرات الثقافية: مدارج القارئين ومدارج الأدب وبرامج ثقافية عامة.">
+    <meta name="description" content="مبادرة صفوة — مبادرة تُعنى بإنتاج المبادرات الثقافية: مدارج الأدب ومدارج القارئين ومدرجة وبرامج ثقافية عامة.">
     <link rel="icon" type="image/png" href="icon-192.png">
     <link rel="apple-touch-icon" href="icon-192.png">
     <meta property="og:title" content="مبادرة صفوة | Safwa Initiative">
@@ -128,7 +128,16 @@
             </a>
             <div class="hidden xl:flex items-center gap-4 2xl:gap-6 font-medium text-sm 2xl:text-base [&>a]:whitespace-nowrap" id="navLinks">
                 <a href="#hero" class="hover:text-gold transition">الرئيسية</a>
-                <a href="#initiatives" class="hover:text-gold transition">المبادرات</a>
+                <div class="relative group">
+                    <button type="button" class="hover:text-gold transition whitespace-nowrap flex items-center gap-1" aria-haspopup="true">المبادرات <i class="fas fa-chevron-down text-[10px]"></i></button>
+                    <div class="absolute right-0 top-full pt-3 hidden group-hover:block group-focus-within:block z-50">
+                        <div class="bg-white text-navy rounded-xl shadow-2xl border border-gray-100 py-2 w-52 overflow-hidden text-sm font-medium">
+                            <a href="madarij-adab.html" class="block px-4 py-2 hover:bg-gold/15 transition">مدارج الأدب</a>
+                            <a href="madarij-qarieen.html" class="block px-4 py-2 hover:bg-gold/15 transition">مدارج القارئين</a>
+                            <a href="madraga.html" class="block px-4 py-2 hover:bg-gold/15 transition">مدرجة</a>
+                        </div>
+                    </div>
+                </div>
                 <a href="lectures.html" class="hover:text-gold transition">سجل اللقاءات</a>
                 <a href="library.html" class="hover:text-gold transition">مكتبة صفوة</a>
                 <a href="news.html" class="hover:text-gold transition">أخبار صفوة</a>
@@ -165,7 +174,10 @@
 </div>
             <a href="#hero" class="block py-1 hover:text-gold transition">الرئيسية</a>
             <a href="#goals" class="block py-1 hover:text-gold transition">الأهداف</a>
-            <a href="#initiatives" class="block py-1 hover:text-gold transition">المبادرات</a>
+            <span class="block py-1 text-gold font-bold">المبادرات</span>
+            <a href="madarij-adab.html" class="block py-1 pr-4 hover:text-gold transition">مدارج الأدب</a>
+            <a href="madarij-qarieen.html" class="block py-1 pr-4 hover:text-gold transition">مدارج القارئين</a>
+            <a href="madraga.html" class="block py-1 pr-4 hover:text-gold transition">مدرجة</a>
             <a href="lectures.html" class="block py-1 hover:text-gold transition">سجل اللقاءات</a>
             <a href="impressions.html" class="block py-1 hover:text-gold transition">انطباعات المشاركين</a>
             <a href="story.html" class="block py-1 hover:text-gold transition">قصتنا</a>
@@ -350,7 +362,7 @@
     <!-- Initiatives Section -->
     <section id="initiatives" class="py-20 bg-gray-50">
         <!-- Madarij Al-Adab -->
-        <div class="container mx-auto px-4 sm:px-6 pb-24">
+        <div id="madarij-adab" class="container mx-auto px-4 sm:px-6 pb-24 scroll-mt-28">
             <div class="bg-white rounded-3xl p-4 sm:p-8 lg:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-gray-100">
                 <div class="flex flex-col lg:flex-row gap-12">
                     
@@ -437,7 +449,7 @@
             </div>
         </div>
         <!-- Madarij Al-Qari'een -->
-        <div class="container mx-auto px-4 sm:px-6 mb-24">
+        <div id="madarij-qarieen" class="container mx-auto px-4 sm:px-6 mb-24 scroll-mt-28">
             <div class="bg-navy rounded-3xl p-4 sm:p-8 lg:p-12 shadow-2xl relative overflow-hidden">
                 <!-- Decorative BG -->
                 <div class="absolute top-0 left-0 w-full h-full pattern-bg opacity-10 pointer-events-none"></div>
@@ -512,7 +524,7 @@
 
 
         <!-- Madraga -->
-        <div class="container mx-auto px-4 sm:px-6">
+        <div id="madraga" class="container mx-auto px-4 sm:px-6 scroll-mt-28">
             <div class="bg-white rounded-3xl p-4 sm:p-8 lg:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-gray-100">
                 <h3 class="text-3xl font-bold text-navy mb-4">مَدْرَجَة</h3>
                 <p class="text-gray-600 leading-relaxed text-lg mb-6">

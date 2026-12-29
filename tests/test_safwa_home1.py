@@ -56,4 +56,24 @@ class P(HTMLParser):
             self.bad.append("stray " + tag)
 p = P(); p.feed(T)
 check("balanced tags", not p.bad and not p.stack)
+
+# روابط المبادرات إلى صفحاتها داخل الموقع، واسعًا وجوالًا، لا مراسي أقسام
+for slug in ["madarij-adab", "madarij-qarieen", "madraga"]:
+    check("initiative page link x2: " + slug, T.count(f'href="{slug}.html"') == 2)
+    check("no initiative anchor: " + slug, f'href="#{slug}"' not in T)
+check("meta mentions madraga", "مدارج الأدب ومدارج القارئين ومدرجة" in T)
+# صفحات المبادرات الثلاث موجودة بعناوينها ورسائلها وروابط الشريط نفسها
+for slug, name, msg in [
+    ("madarij-adab", "مدارج الأدب", "إحياء روح الاعتزاز باللغة العربية"),
+    ("madarij-qarieen", "مدارج القارئين", "بث ثقافة القراءة"),
+    ("madraga", "مدرجة", "مبادرة تقنية من مبادرات صفوة")]:
+    page = (ROOT / f"{slug}.html").read_text()
+    check("page title: " + slug, f"<title>{name} | مبادرة صفوة</title>" in page)
+    check("page message: " + slug, msg in page)
+    check("page nav links: " + slug, all(page.count(f'href="{s}.html"') == 2 for s in ["madarij-adab", "madarij-qarieen", "madraga"]))
+    pp = P(); pp.feed(page)
+    check("page balanced: " + slug, not pp.bad and not pp.stack)
+sm = (ROOT / "sitemap.xml").read_text()
+check("sitemap initiative pages", all(f"https://itsafwa.github.io/{s}.html" in sm for s in ["madarij-adab", "madarij-qarieen", "madraga"]))
+
 print("ALL PASS")
