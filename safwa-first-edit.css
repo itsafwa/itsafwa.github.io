@@ -91,3 +91,22 @@ html.dark a[href="https://madraga.pages.dev/"],html.dark a[href="https://t.me/Ma
 
 html.dark a[href="https://madraga.pages.dev/"]{background:#1b1b34!important;color:var(--safwa-gold)!important}
 html.dark a[href="https://t.me/Madraga"]{background:transparent!important;color:#fff!important}
+
+/* v109 second match 2027-01-01 */
+*{box-shadow:none!important}
+html.dark .hover-card,html.dark section .rounded-2xl{box-shadow:none!important}
+#goals .grid>div{border-right:4px solid var(--safwa-gold)!important}
+h4.text-2xl{color:var(--safwa-gold)!important}
+html.dark h5.text-2xl,html.dark h5{color:var(--safwa-gold)!important}
+a[href^="tracks/"]{color:#fff!important}
+html:not(.dark) a[href^="tracks/"]{color:#8a6d1f!important}
+.gp-name{color:#fff!important;display:block;margin-top:.6rem}
+html:not(.dark) .gp-name{color:#1b1b34!important}
+.gp-def{text-align:center!important;text-align-last:center}
+.gp img{margin-inline:auto}
+img[src="assets/qarieen-logo.svg"]{width:110px!important;height:110px!important}
+footer p,footer .text-gold\/70{text-align:center!important}
+footer a[aria-label]{border-radius:14px!important;border:1px solid rgba(201,162,39,.5)}
+#push-cta button{color:#1b1b34!important}
+#goals div:has(>.fa-eye),#goals div:has(>.fa-bullseye){border-right:1px solid rgba(201,162,39,.4)!important}
+html.dark #initiatives h4{color:var(--safwa-gold)!important}
