@@ -133,7 +133,7 @@ div.flex.items-center.gap-3.mb-8:has(>span){flex-direction:column!important;alig
 .general-programmes .gp-grid{align-items:stretch!important}
 .general-programmes .gp{height:100%}
 .general-programmes .gp-more{margin-top:auto!important;padding-top:10px}
-#madraga>div>img{margin-bottom:1.75rem!important}
+#madraga>div>img{margin-bottom:1.5rem!important}
 #volunteer p{text-align:center!important;text-align-last:center!important}
 #volunteer .flex>p{flex-basis:100%}
 #push-cta button{text-align:center!important}
