@@ -119,3 +119,6 @@ html.dark #initiatives h4{color:var(--safwa-gold)!important}
 html:not(.dark) .general-programmes .gp-name{color:#1b1b34!important}
 .general-programmes .gp-def{text-align:center!important;text-align-last:center!important}
 .general-programmes .gp-more{align-self:center!important;text-align:center!important;color:var(--safwa-gold)!important}
+
+/* social icons directly under «تواصل معنا:» everywhere */
+div.flex.items-center.gap-3.mb-8:has(>span){flex-direction:column!important;align-items:flex-start!important}
