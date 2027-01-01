@@ -128,3 +128,13 @@ div.flex.items-center.gap-3.mb-8:has(>span){flex-direction:column!important;alig
 #madarij-adab ul,#madarij-qarieen ul,#madraga ul{font-size:1.0625rem!important;line-height:1.95}
 #madarij-adab ul li,#madarij-qarieen ul li,#madraga ul li{margin-bottom:.85rem}
 #madarij-adab ul .fa-dot-circle,#madarij-qarieen ul .fa-dot-circle,#madraga ul .fa-dot-circle{font-size:.9rem!important;margin-top:.45rem}
+
+/* gp-more parallel + madraga logo spacing (2027-01-01) */
+.general-programmes .gp-grid{align-items:stretch!important}
+.general-programmes .gp{height:100%}
+.general-programmes .gp-more{margin-top:auto!important;padding-top:10px}
+#madraga>div>img{margin-bottom:1.75rem!important}
+#volunteer p{text-align:center!important;text-align-last:center!important}
+#volunteer .flex>p{flex-basis:100%}
+#push-cta button{text-align:center!important}
+#push-cta button::before{display:block!important;margin:0 auto!important;text-align:center!important;transform:none!important}
