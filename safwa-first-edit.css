@@ -148,3 +148,15 @@ div.flex.items-center.gap-3.mb-8:has(>span){flex-direction:column!important;alig
 @media(max-width:768px){
  div.flex:has(>img[src*="urooj-logo"])>a,div.flex:has(>img[src*="surooh-logo"])>a{order:3;flex-basis:100%;margin-right:88px!important;margin-top:-8px}
 }
+
+/* mobile fixes measured 2027-01-01: track link text, madraga buttons, stats */
+@media(max-width:768px){
+ div.flex:has(>img[src*="urooj-logo"])>a,div.flex:has(>img[src*="surooh-logo"])>a{order:3;flex-basis:calc(100% - 88px);margin-right:88px!important;margin-left:0!important;margin-top:-8px;text-align:right!important}
+ #madraga a[href="https://madraga.pages.dev/"],#madraga a[href="https://t.me/Madraga"]{display:inline-flex!important;align-items:center;justify-content:center;gap:.35rem;width:calc(50% - 6px);padding:.7rem .4rem!important;white-space:nowrap;font-size:.92rem;vertical-align:top}
+ #madraga a[href="https://t.me/Madraga"]{margin-inline-start:8px}
+ #safwa-numbers{overflow:hidden}
+ #safwa-numbers .container{padding-inline:1rem}
+ #safwa-numbers .grid{gap:1.25rem .75rem}
+ #safwa-numbers a{min-width:0}
+ #safwa-numbers a span:first-child{font-size:1.6rem!important;white-space:nowrap}
+}
