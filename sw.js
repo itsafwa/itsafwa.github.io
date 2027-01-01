@@ -1,4 +1,4 @@
-const CACHE = 'safwa-v24';
+const CACHE = 'safwa-v25';
 const CORE = ['./', 'index.html', 'assets/safwa-logo.webp', 'search-index.js', 'search.js', 'offline.html', 'tailwind.css', 'safwa-first-edit.css?v=20270101i', 'safwa-first-edit.js?v=20270101i', 'tg.js', 'install.js'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
