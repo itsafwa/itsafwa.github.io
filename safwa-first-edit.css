@@ -1,0 +1,70 @@
+
+/* Safwa first edit — M cumulative preview decisions (v109) */
+:root{--safwa-navy:#27273e;--safwa-night:#1b1b34;--safwa-gold:#c9a227}
+html,body{overflow-x:hidden}
+p,li{text-align:right;unicode-bidi:plaintext}
+#madarij-adab p,#madarij-qarieen p,#madraga p{text-align:right;word-spacing:normal}
+.hover-card{transition:transform .3s ease}
+.hover-card:hover{transform:translateY(-5px);box-shadow:none!important}
+.shadow,.shadow-lg,.shadow-md,.shadow-sm,[class*="shadow-"]{box-shadow:none!important}
+.blur-3xl{filter:blur(64px)}
+/* logos: white on dark, gold edge, no shadow; Safwa own logo untouched */
+img[alt*="شعار"]:not([alt*="صفوة"]){background:var(--safwa-night);border:1px solid var(--safwa-gold);border-radius:16px;object-fit:contain;padding:6px;filter:grayscale(1) invert(1) brightness(1.6);mix-blend-mode:normal}
+img[alt*="مدرجة"]{width:190px;height:120px;padding:22px}
+/* social icons gold on light circle, side by side */
+#madarij-adab a[aria-label],#madarij-qarieen a[aria-label]{background:#3a3a52!important;color:var(--safwa-gold)!important;flex:none}
+#madarij-adab a[aria-label] i,#madarij-qarieen a[aria-label] i{color:var(--safwa-gold)!important}
+div:has(>a[aria-label]){display:flex;flex-wrap:wrap;gap:8px}
+.fa-dot-circle{color:var(--safwa-gold)!important}
+#madarij-adab a[href^="tracks/"],#madarij-qarieen a[href^="tracks/"]{color:var(--safwa-gold)!important;display:block;text-align:left}
+/* strips */
+.strip-btn{width:220px;text-align:center;display:inline-block;margin-inline-start:auto;border-radius:999px;padding:8px 0;font-weight:700}
+#latestLectureLink{background:var(--safwa-gold)!important;color:var(--safwa-night)!important}
+a[data-goatcounter-click="needs-survey"]{background:var(--safwa-night)!important;color:var(--safwa-gold)!important}
+/* stats */
+#safwa-numbers .grid{grid-template-columns:repeat(2,1fr)}
+@media(min-width:768px){#safwa-numbers .grid{grid-template-columns:repeat(4,1fr)!important}}
+#safwa-numbers a span:first-child{font-size:3rem;line-height:1.1;border-bottom:3px solid var(--safwa-gold);display:inline-block;padding-bottom:4px}
+html.dark #safwa-numbers{background:var(--safwa-gold)!important}
+html.dark #safwa-numbers *{color:#1c1b33!important}
+/* register/program buttons night only, rounded as original */
+html.dark [data-btn="register"]{background:#fff!important;color:var(--safwa-night)!important}
+html.dark [data-btn="program"]{background:var(--safwa-gold)!important;color:var(--safwa-night)!important}
+/* directory frames */
+#directory .prog-card{border:1px solid rgba(201,162,39,.55)!important;border-radius:24px}
+/* equal column ends */
+#madarij-adab .flex.flex-col,#madarij-qarieen .flex.flex-col{align-items:stretch}
+@media(min-width:1024px){#madarij-qarieen .lg\:w-2\/3{display:flex;flex-direction:column;justify-content:space-between}}
+/* general programmes box */
+.general-programmes{background:var(--safwa-navy);border:1px solid rgba(201,162,39,.45);border-radius:16px;padding:14px;margin-top:16px;color:#fff}
+.general-programmes h4{color:var(--safwa-gold);font-weight:700;margin:0 0 8px}
+.general-programmes .gp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:start}
+.general-programmes .gp{text-align:center;padding:10px;display:flex;flex-direction:column;align-items:center}
+.general-programmes img{width:84px;height:84px}
+.general-programmes .gp-name{color:var(--safwa-gold);font-weight:700;font-size:15px;text-decoration:none}
+.general-programmes .gp-def{color:#d8d8e6;font-size:12px;line-height:1.7;margin-top:12px;text-align:justify;text-align-last:center;flex:1}
+.general-programmes .gp-more{color:var(--safwa-gold)!important;font-size:13px;font-weight:700;text-decoration:none;margin-top:8px}
+html:not(.dark) .general-programmes{background:#fff;color:var(--safwa-night)}
+html:not(.dark) .general-programmes .gp-def{color:#444}
+/* dark identity */
+html.dark body{background:var(--safwa-night)!important}
+html.dark .bg-white,html.dark .bg-gray-50{background-color:var(--safwa-navy)!important}
+html.dark .bg-navy,html.dark .bg-navy\/95{background-color:var(--safwa-navy)!important}
+html.dark #goals .rounded-2xl,html.dark #madarij-adab .rounded-2xl,html.dark #madarij-qarieen .rounded-2xl{background-color:var(--safwa-night)!important;border:1px solid rgba(201,162,39,.45)}
+html.dark #madarij-adab,html.dark #madarij-qarieen,html.dark #madraga{color:#f2f2f7}
+html.dark #madarij-adab p,html.dark #madarij-qarieen p,html.dark #madraga p{color:#e8e8f0!important}
+html.dark #madarij-adab h3,html.dark #madarij-qarieen h3,html.dark #madraga h3{color:var(--safwa-gold)!important}
+/* header notifications icon left beside volunteer */
+#push-cta{margin-inline-start:auto}
+#push-cta button{width:40px;height:40px;border-radius:999px;overflow:hidden;font-size:0}
+#push-cta button::before{content:"\f0f3";font-family:"Font Awesome 6 Free";font-weight:900;font-size:16px}
+/* mobile */
+@media(max-width:768px){
+  header nav,#navLinks{display:none!important}
+  .container{padding-left:16px!important;padding-right:16px!important}
+  h1{font-size:2.2rem!important;line-height:1.3}
+  .general-programmes .gp-grid{grid-template-columns:1fr}
+  #safwa-numbers a span:first-child{font-size:2.2rem}
+  .strip-btn{width:100%;margin-inline-start:0}
+  img[alt*="مدرجة"]{width:150px;height:96px}
+}
