@@ -110,3 +110,12 @@ footer a[aria-label]{border-radius:14px!important;border:1px solid rgba(201,162,
 #push-cta button{color:#1b1b34!important}
 #goals div:has(>.fa-eye),#goals div:has(>.fa-bullseye){border-right:1px solid rgba(201,162,39,.4)!important}
 html.dark #initiatives h4{color:var(--safwa-gold)!important}
+
+/* general programmes v109 match, cache-bust release */
+.general-programmes h4{text-align:center!important}
+.general-programmes .gp{align-items:center!important;text-align:center!important}
+.general-programmes .gp img{object-fit:contain!important;margin-inline:auto!important}
+.general-programmes .gp-name{color:#fff!important;display:block!important;margin-top:.75rem!important}
+html:not(.dark) .general-programmes .gp-name{color:#1b1b34!important}
+.general-programmes .gp-def{text-align:center!important;text-align-last:center!important}
+.general-programmes .gp-more{align-self:center!important;text-align:center!important;color:var(--safwa-gold)!important}
