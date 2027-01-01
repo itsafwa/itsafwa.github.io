@@ -1,4 +1,4 @@
-const CACHE = 'safwa-v17';
+const CACHE = 'safwa-v18';
 const CORE = ['./', 'index.html', 'assets/safwa-logo.webp', 'search-index.js', 'search.js', 'offline.html', 'tailwind.css', 'safwa-first-edit.css?v=20270101f', 'safwa-first-edit.js?v=20270101f', 'tg.js', 'install.js'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -14,7 +14,7 @@ self.addEventListener('push', (e) => {
   let d = { title: 'مبادرة صفوة', body: '', url: './' };
   try { if (e.data) d = Object.assign(d, e.data.json()); } catch (err) {}
   e.waitUntil(self.registration.showNotification(d.title, {
-    body: d.body, icon: 'icon-192.png', badge: 'icon-192.png', dir: 'rtl', lang: 'ar',
+    body: d.body, icon: 'assets/notification-icon-512.svg', badge: 'assets/notification-badge.svg', dir: 'rtl', lang: 'ar',
     data: { url: d.url }
   }));
 });
