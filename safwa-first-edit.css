@@ -143,3 +143,8 @@ div.flex.items-center.gap-3.mb-8:has(>span){flex-direction:column!important;alig
 #push-cta button{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
 #push-cta button>*{display:none!important}
 #push-cta button::before{display:block!important;margin:0!important;line-height:1!important;transform:none!important}
+
+/* mobile only: «صفحة المسار» under the title in عروج/صروح as in مرقاة/جمهرة */
+@media(max-width:768px){
+ div.flex:has(>img[src*="urooj-logo"])>a,div.flex:has(>img[src*="surooh-logo"])>a{order:3;flex-basis:100%;margin-right:88px!important;margin-top:-8px}
+}
